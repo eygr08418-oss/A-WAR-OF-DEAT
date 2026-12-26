@@ -39,6 +39,35 @@ const floor=new THREE.Mesh(new THREE.PlaneGeometry(38,38),new THREE.MeshStandard
 const grid=new THREE.GridHelper(38,38,0x59615b,0x414b49);grid.position.y=.015;scene.add(grid);
 const arena=new THREE.Mesh(new THREE.CylinderGeometry(11,11,.5,48),new THREE.MeshStandardMaterial({color:0x252d31,roughness:.9}));arena.position.y=-.28;arena.receiveShadow=true;scene.add(arena);
 for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.35,.5,2.4,8),new THREE.MeshStandardMaterial({color:0x55504a}));pillar.position.set(Math.cos(a)*10,1.1,Math.sin(a)*10);pillar.castShadow=true;scene.add(pillar)}
+const bronze=new THREE.MeshStandardMaterial({color:0x80613c,metalness:.72,roughness:.32});
+const flameMat=new THREE.MeshStandardMaterial({color:0xffa43b,emissive:0xff5b16,emissiveIntensity:2.2});
+const clothMats=[0x8d2928,0x253d70,0x9b7a36].map(color=>new THREE.MeshStandardMaterial({color,roughness:.9,side:THREE.DoubleSide}));
+for(let i=0;i<6;i++){
+  const a=i/6*Math.PI*2,x=Math.cos(a)*9.35,z=Math.sin(a)*9.35;
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.11,2.5,8),bronze);
+  pole.position.set(x,1.25,z);pole.castShadow=true;scene.add(pole);
+  const bowl=new THREE.Mesh(new THREE.CylinderGeometry(.28,.18,.2,10),bronze);
+  bowl.position.set(x,2.45,z);scene.add(bowl);
+  const flame=new THREE.Mesh(new THREE.ConeGeometry(.16,.48,8),flameMat);
+  flame.position.set(x,2.78,z);scene.add(flame);
+  const glow=new THREE.Mesh(new THREE.SphereGeometry(.22,8,8),new THREE.MeshBasicMaterial({color:0xff9a35}));
+  glow.position.set(x,2.72,z);scene.add(glow);
+}
+for(let i=0;i<3;i++){
+  const a=(i/3)*Math.PI*2+.35,x=Math.cos(a)*8.8,z=Math.sin(a)*8.8;
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.045,.065,3.4,7),bronze);
+  pole.position.set(x,1.7,z);scene.add(pole);
+  const banner=new THREE.Mesh(new THREE.PlaneGeometry(.95,1.55),clothMats[i]);
+  banner.position.set(x,2.45,z);banner.rotation.y=-a+Math.PI/2;banner.castShadow=true;scene.add(banner);
+  const emblem=new THREE.Mesh(new THREE.TorusGeometry(.2,.045,6,16),new THREE.MeshStandardMaterial({color:0xe7c47b,metalness:.45}));
+  emblem.position.set(x,2.48,z+.012);emblem.rotation.y=banner.rotation.y;scene.add(emblem);
+}
+for(let i=0;i<18;i++){
+  const a=i/18*Math.PI*2,radius=12+Math.random()*3;
+  const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.35+Math.random()*.55,0),new THREE.MeshStandardMaterial({color:i%2?0x343a3a:0x49443d,roughness:1}));
+  rock.position.set(Math.cos(a)*radius,.05,Math.sin(a)*radius);
+  rock.rotation.set(Math.random(),Math.random(),Math.random());rock.scale.y=.55;rock.castShadow=true;scene.add(rock);
+}
 const heroes=[{name:'SAMURAI',color:0xc94b3d,skill:'Balanced fighter',damage:2,range:2.45,cooldown:.55},{name:'PALE HERON',color:0xd9dedb,skill:'Swift fighter',damage:1,range:3.25,cooldown:.32},{name:'SASUKE',color:0x526bbd,skill:'Power fighter',damage:3,range:2.15,cooldown:.8}];
 let selected=0,player,enemies=[],particles=[],pickups=[],health=100,wave=1,kills=0,combo=0,comboTimer=0,playing=false,paused=false,attackCooldown=0,specialCooldown=0,dodgeCooldown=0,dodgeTime=0,dodgeX=0,dodgeZ=0,waveTimer=0;
 const heroBox=document.querySelector('#heroes');
