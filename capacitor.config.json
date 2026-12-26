@@ -1,0 +1,6 @@
+{
+  "appId": "com.awarofdeath.game",
+  "appName": "A WAR OF DEATH",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

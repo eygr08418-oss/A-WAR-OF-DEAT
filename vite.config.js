@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/A-WAR-OF-DEAT/',
+  base: process.env.GITHUB_PAGES === 'true' ? '/A-WAR-OF-DEAT/' : './',
 });
