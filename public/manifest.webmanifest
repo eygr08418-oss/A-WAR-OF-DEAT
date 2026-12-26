@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "A WAR OF DEATH",
+  "short_name": "WAR OF DEATH",
+  "description": "Offline 3D arena action game",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#10151b",
+  "theme_color": "#10151b",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
