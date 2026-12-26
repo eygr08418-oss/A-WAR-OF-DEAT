@@ -1,6 +1,6 @@
-const BASE = '/A-WAR-OF-DEAT/';
-const CACHE_NAME = 'a-war-of-death-v2';
-const CORE = [BASE, BASE + 'index.html'];
+const BASE = new URL('./', self.registration.scope).pathname;
+const CACHE_NAME = 'a-war-of-death-v3';
+const CORE = [BASE, BASE + 'index.html', BASE + 'manifest.webmanifest', BASE + 'icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
