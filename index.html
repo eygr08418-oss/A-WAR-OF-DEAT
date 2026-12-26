@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#10151b" />
+    <meta name="description" content="A War of Death - an offline 3D arena action game." />
+    <title>A WAR OF DEATH</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <section id="menu" class="panel">
+        <p class="eyebrow">OFFLINE 3D ACTION</p>
+        <h1>A WAR<br><span>OF DEATH</span></h1>
+        <p class="sub">Choose your fighter</p>
+        <div id="heroes" class="heroes"></div>
+        <button id="start" class="primary">ENTER THE ARENA</button>
+      </section>
+      <section id="hud" class="hidden">
+        <div class="topbar"><div><small>WARRIOR</small><strong id="heroName">SAMURAI</strong></div><div class="health"><small>HEALTH</small><div class="bar"><i id="healthFill"></i></div></div><div><small>WAVE</small><strong id="wave">1</strong></div></div>
+        <div id="message">Defeat every enemy!</div>
+        <div class="controls"><div class="move-pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><button id="attack" class="attack">ATTACK</button></div>
+      </section>
+      <section id="result" class="panel hidden"><p class="eyebrow">ARENA REPORT</p><h2 id="resultTitle">VICTORY</h2><p id="resultText"></p><button id="again" class="primary">PLAY AGAIN</button></section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
