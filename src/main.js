@@ -40,3 +40,5 @@ for(const e of enemies){if(e.stun>0){e.stun-=dt;continue}const d=new THREE.Vecto
 const target=new THREE.Vector3(player.position.x,0,player.position.z+7);camera.position.x=THREE.MathUtils.lerp(camera.position.x,player.position.x*.45,.04);camera.position.z=THREE.MathUtils.lerp(camera.position.z,player.position.z+15,.04);camera.lookAt(target)}
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);update(dt);renderer.render(scene,camera)}loop();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {})); }
