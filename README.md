@@ -1,22 +1,45 @@
 # A WAR OF DEATH
 
-A mobile-friendly 3D arena action game prototype built with Three.js and Vite.
+A mobile-friendly, offline-capable 3D arena action game built with Three.js, Vite, and Capacitor.
 
-## Run locally
-1. Install Node.js.
-2. Run `npm install`.
-3. Run `npm run dev` and open the local URL.
+## Play and build
 
-## Build
-Run `npm run build`. The generated `dist/` folder contains the bundled game and can be hosted as a static site. Once built and cached/downloaded, the game logic and Three.js bundle do not require a game server.
+- Install dependencies: `npm install`
+- Start the development server: `npm run dev`
+- Build the web game: `npm run build`
+- Preview the production build: `npm run preview`
+
+The production web build is written to `dist/`.
+
+## Android APK
+
+The GitHub Actions workflow builds a debug Android APK automatically. Open the repository's **Actions** tab, select the latest successful workflow run, and download the **A-WAR-OF-DEATH-Android-APK** artifact. The downloaded artifact is a ZIP containing the APK.
+
+For a local Android build, first run `npm install` and `npm run build`, then run `npx cap add android` (only for a new Android project), `npx cap sync android`, and from the `android/` directory run `./gradlew assembleDebug`.
 
 ## Controls
-- Desktop: WASD or arrow keys to move, Space to attack.
-- Mobile: directional pad and ATTACK button.
 
-## Current prototype
-- Three selectable fighters with distinct colors.
-- 3D arena, pillars, lighting and shadows.
-- Enemy waves, health, melee range and victory/defeat screens.
+### Mobile
+- Direction pad: move.
+- ATTACK: normal melee attack.
+- SPECIAL: character special attack.
+- DODGE: quick evade.
+- Pause button: pause or resume.
 
-Artwork, sound, story missions, and character-specific abilities are planned for later milestones.
+### Desktop
+- WASD or arrow keys: move.
+- Space: attack.
+- Shift: dodge.
+
+## Current game features
+
+- Three selectable fighters: SAMURAI, PALE HERON, and SASUKE.
+- 3D arena with pillars, lighting, shadows, and a top-down-style camera.
+- Five enemy waves, including THE WARLORD boss wave.
+- Health bar, healing pickups, combo counter, hit effects, special attacks, and dodge.
+- Best-score saving in the browser.
+- Offline support after the game has been loaded and cached.
+
+## Project status
+
+This is an actively developed game prototype. The Android artifact produced by GitHub Actions is a debug build for testing, not a store release.
