@@ -10,9 +10,6 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: game-build
-  cancel-in-progress: true
 
 jobs:
   web:
