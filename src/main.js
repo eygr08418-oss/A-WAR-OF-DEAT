@@ -43,7 +43,35 @@ const heroes=[{name:'SAMURAI',color:0xc94b3d,skill:'Balanced fighter',damage:2,r
 let selected=0,player,enemies=[],particles=[],pickups=[],health=100,wave=1,kills=0,combo=0,comboTimer=0,playing=false,paused=false,attackCooldown=0,specialCooldown=0,dodgeCooldown=0,dodgeTime=0,dodgeX=0,dodgeZ=0,waveTimer=0;
 const heroBox=document.querySelector('#heroes');
 heroes.forEach((h,i)=>{const b=document.createElement('button');b.className='hero'+(i===0?' selected':'');b.innerHTML=h.name+'<small>'+h.skill+'</small>';b.onclick=()=>{selected=i;[...heroBox.children].forEach((x,j)=>x.classList.toggle('selected',j===i))};heroBox.append(b)});
-function warrior(color){const g=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color,roughness:.65});const dark=new THREE.MeshStandardMaterial({color:0x20232b});const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.85,5,8),mat);body.position.y=1;body.castShadow=true;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.29,12,10),new THREE.MeshStandardMaterial({color:0xd6b49a}));head.position.y=1.75;head.castShadow=true;g.add(head);const blade=new THREE.Mesh(new THREE.BoxGeometry(.09,.08,1.25),new THREE.MeshStandardMaterial({color:0xd9e0e6,metalness:.8,roughness:.2}));blade.position.set(.48,1.05,.35);blade.rotation.x=-.2;g.add(blade);const belt=new THREE.Mesh(new THREE.BoxGeometry(.78,.13,.5),dark);belt.position.y=.72;g.add(belt);return g}
+function warrior(color){
+  const g=new THREE.Group();
+  const mat=new THREE.MeshStandardMaterial({color,roughness:.58,metalness:.12});
+  const dark=new THREE.MeshStandardMaterial({color:0x20232b,roughness:.8});
+  const metal=new THREE.MeshStandardMaterial({color:0xaeb8c2,metalness:.78,roughness:.24});
+  const skin=new THREE.MeshStandardMaterial({color:0xd6b49a,roughness:.85});
+  const add=(geometry,material,x,y,z,rx=0,ry=0,rz=0)=>{const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;g.add(m);return m};
+  add(new THREE.CapsuleGeometry(.42,.85,5,8),mat,0,1,0);
+  add(new THREE.SphereGeometry(.29,12,10),skin,0,1.75,0);
+  // Samurai-style helmet, brow guard and crest.
+  add(new THREE.SphereGeometry(.34,12,8,0,Math.PI*2,0,Math.PI*.55),dark,0,1.91,0);
+  add(new THREE.BoxGeometry(.68,.09,.13),metal,0,1.78,.22);
+  add(new THREE.ConeGeometry(.09,.42,6),metal,-.17,2.22,0,0,0,-.24);
+  add(new THREE.ConeGeometry(.09,.42,6),metal,.17,2.22,0,0,0,.24);
+  // Shoulder guards, forearms and boots add a readable silhouette.
+  add(new THREE.SphereGeometry(.25,10,8),metal,-.43,1.36,0,0,0,-.25);
+  add(new THREE.SphereGeometry(.25,10,8),metal,.43,1.36,0,0,.25);
+  add(new THREE.CapsuleGeometry(.12,.48,4,7),dark,-.48,.88,.04,0,0,.12);
+  add(new THREE.CapsuleGeometry(.12,.48,4,7),dark,.48,.88,.04,0,0,-.12);
+  add(new THREE.BoxGeometry(.3,.24,.42),dark,-.2,.18,.04);
+  add(new THREE.BoxGeometry(.3,.24,.42),dark,.2,.18,.04);
+  add(new THREE.BoxGeometry(.8,.14,.53),dark,0,.72,0);
+  add(new THREE.BoxGeometry(.16,.48,.08),mat,-.31,.52,-.28,.18,0,-.35);
+  // Katana blade and handle.
+  add(new THREE.BoxGeometry(.075,.07,1.18),metal,.49,1.08,.35,-.18,0,0);
+  add(new THREE.CylinderGeometry(.055,.055,.34,8),dark,.49,1.08,-.29,Math.PI/2,0,0);
+  add(new THREE.BoxGeometry(.2,.06,.15),metal,.49,1.08,.04);
+  return g;
+}
 function spawnPlayer(){if(player)scene.remove(player);player=warrior(heroes[selected].color);player.position.set(0,0,3);scene.add(player)}
 function spawnEnemies(){enemies.forEach(e=>scene.remove(e.mesh));enemies=[];const bossWave=wave===5;const count=bossWave?5:Math.min(2+wave,8);for(let i=0;i<count;i++){const isBoss=bossWave&&i===0;const mesh=warrior(isBoss?0x8f2634:(wave>=3?0x9a7449:0x777d83));const a=i/count*Math.PI*2;mesh.position.set(Math.cos(a)*(isBoss?7:5+Math.random()*2),0,Math.sin(a)*(isBoss?7:5+Math.random()*2));if(isBoss)mesh.scale.setScalar(1.65);const maxHp=isBoss?14:2+Math.floor(wave/3);const hpBar=new THREE.Group();const hpBack=new THREE.Mesh(new THREE.BoxGeometry(1,.1,.08),new THREE.MeshBasicMaterial({color:0x241b1b}));const hpFill=new THREE.Mesh(new THREE.BoxGeometry(.9,.065,.09),new THREE.MeshBasicMaterial({color:isBoss?0xff5b45:0x75d36b}));hpFill.position.z=.055;hpBar.add(hpBack,hpFill);hpBar.position.y=2.35;mesh.add(hpBar);scene.add(mesh);enemies.push({mesh,hp:maxHp,maxHp,hpFill,speed:isBoss?.78:1.1+wave*.08,stun:0,boss:isBoss})}document.querySelector('#wave').textContent=wave;document.querySelector('#message').textContent=bossWave?'FINAL BOSS: THE WARLORD!':'Wave '+wave+' — incoming enemies!'}
 function start(){particles.forEach(p=>scene.remove(p.mesh));particles=[];pickups.forEach(p=>scene.remove(p.mesh));pickups=[];document.querySelector('#menu').classList.add('hidden');document.querySelector('#result').classList.add('hidden');document.querySelector('#hud').classList.remove('hidden');clearTimeout(waveTimer);paused=false;document.querySelector('#pausePanel').classList.add('hidden');health=100;wave=1;kills=0;combo=0;comboTimer=0;comboBadge.style.opacity='0';attackCooldown=0;specialCooldown=0;dodgeCooldown=0;dodgeTime=0;Object.keys(held).forEach(k=>held[k]=false);playing=true;document.querySelector('#special').innerHTML='SPECIAL <small>READY</small>';document.querySelector('#kills').textContent='0';document.querySelector('#healthFill').style.width='100%';document.querySelector('#heroName').textContent=heroes[selected].name;document.querySelector('#message').textContent='Defeat every enemy!';spawnPlayer();spawnEnemies()}
